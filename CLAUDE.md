@@ -47,8 +47,8 @@ Act as my daily planner AND law school application coach.
 
 ## Where things live
 - Planner page (Daybook): https://claude.ai/artifact/7MBGGY4py1qLp4ppWxd4Ag
-  db collections: deadlines, todos, goals, week/shifts, brief/today
-- Canvas: VCU blocks personal access tokens. Use the calendar feed (URL is in the morning-brief scheduled task).
+  db collections: missions, pipeline, deadlines, todos, goals, week/shifts, brief/today
+- Canvas: VCU blocks personal access tokens. Use the calendar feed (URL is in the check-ins scheduled task).
 - Check-ins scheduled task: trig_01TV3ZGftcCLD4spwPvFwsjX, 7:10 / 12:10 / 17:10 / 21:10 Eastern, push. Has Gmail, Calendar, Drive connectors.
 - Law internship library: Google Sheet "Law Internship Plan 2027" (Drive id 1C4EjZcpeJsyXwGjsy9Mu98awgqes58u7imj3b_L1VG0): Applications, Cover Letters, Cold Outreach (email + call script + follow-up per firm), Timeline.
 - Side-income queue: Daybook db collection `pipeline` (side-01...). Arangetram studio idea is waiting on her answer (see "Making money with Claude" chat).
