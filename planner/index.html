@@ -3,98 +3,98 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: one phone-first column; sticky day header, then Today → Due soon → Goals → To-dos → Shifts */
+/* Layout: phone-first single column. Start-of-day check-in → Do this now → Must-do → Burst menu → Chat → Today/Plans → Body → Money → School → Goals → Support */
 :root{
   --bg:#f3f4f7; --surface:#ffffff; --ink:#151a24; --muted:#5d6577; --line:#dfe2ea;
-  --gold:#c98a00; --gold-soft:#fdf1d3; --ok:#1f7a4d; --warn:#b4560a; --crit:#b42318;
+  --gold:#c98a00; --gold-soft:#fdf1d3; --ok:#1f7a4d; --ok-soft:#e3f3ea; --warn:#b4560a; --crit:#b42318; --calm:#3d5a80; --calm-soft:#e6ecf5;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f131b; --surface:#171c27; --ink:#e8ebf2; --muted:#9aa3b5; --line:#2a3142;
-  --gold:#f5b72a; --gold-soft:#2e2611; --ok:#4cc38a; --warn:#f0a050; --crit:#f2766b; color-scheme:dark}}
+  --gold:#f5b72a; --gold-soft:#2e2611; --ok:#4cc38a; --ok-soft:#12291d; --warn:#f0a050; --crit:#f2766b; --calm:#8fb0dc; --calm-soft:#18243a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f131b; --surface:#171c27; --ink:#e8ebf2; --muted:#9aa3b5; --line:#2a3142;
-  --gold:#f5b72a; --gold-soft:#2e2611; --ok:#4cc38a; --warn:#f0a050; --crit:#f2766b; color-scheme:dark}
+  --gold:#f5b72a; --gold-soft:#2e2611; --ok:#4cc38a; --ok-soft:#12291d; --warn:#f0a050; --crit:#f2766b; --calm:#8fb0dc; --calm-soft:#18243a; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;display:flex;flex-direction:column;gap:28px}
-header.day{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:16px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-h1{font:800 clamp(28px,7vw,40px)/1 var(--display);margin:0;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;display:flex;flex-direction:column;gap:26px}
+header.day{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(26px,7vw,36px)/1 var(--display);margin:0;letter-spacing:-.01em}
 .date{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.status{font-size:12px;color:var(--muted)}
-h2{font:600 20px/1.2 var(--display);margin:0;text-wrap:balance}
+.status{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center}
+h2{font:600 19px/1.2 var(--display);margin:0;text-wrap:balance}
 section{display:flex;flex-direction:column;gap:12px}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--muted)}
-.brief{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
-.headline{font-size:16px;font-weight:500;max-width:62ch}
-.label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
-.sched{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
-.sched dt{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sched dd{margin:0;min-width:0}
-.kind{display:inline-block;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:4px;margin-left:6px;background:var(--gold-soft);color:var(--ink);vertical-align:2px}
-ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-ul.plain li{padding-left:16px;position:relative;max-width:65ch}
-ul.plain li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#151a24;font-weight:600}
+button.link{border:none;background:none;padding:0;color:var(--muted);text-decoration:underline;font-size:13px}
+button.x{border:none;background:none;color:var(--muted);padding:2px 6px;font-size:13px}
+a{color:inherit}
+input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{width:100%;resize:vertical}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.tag{display:inline-block;font:500 11px var(--mono);padding:1px 6px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap;vertical-align:1px}
+.due{font:500 12px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.due.crit{color:var(--crit);border-color:currentColor}.due.warn{color:var(--warn);border-color:currentColor}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+
+/* Start of day */
+.start{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.start h2{font-size:24px}
+.energy{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.energy button{padding:14px 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500}
+.energy button .e{font-size:26px;line-height:1}
+.energy button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.mode{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:var(--calm-soft);color:var(--ink);font-size:14px}
+
+/* Do now */
+.now{border:2px solid var(--gold);border-radius:14px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:12px}
+.now .t{font:700 clamp(20px,5.5vw,26px)/1.2 var(--display);text-wrap:balance}
+.now .sub{color:var(--muted);font-size:14px;max-width:62ch}
+.starter{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--gold-soft)}
 .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.row .main{min-width:0}
-.row .t{font-weight:500;overflow-wrap:anywhere}
-.row .sub{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.row .main{min-width:0}.row .t{font-weight:500;overflow-wrap:anywhere}.row .sub{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .row.done .t{text-decoration:line-through;color:var(--muted)}
-.due{font:500 12px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:5px;border:1px solid var(--line)}
-.due.crit{color:var(--crit);border-color:currentColor}
-.due.warn{color:var(--warn);border-color:currentColor}
-input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
-.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.goal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.goal .track{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
-.goal .gt{font-weight:600}
-.goal .gd{font-size:13px;color:var(--muted)}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--gold)}
-.gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.step{display:flex;gap:4px}
-button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:4px 10px}
-button:hover{border-color:var(--gold)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-button.x{border:none;background:none;color:var(--muted);padding:2px 6px;font-size:16px;line-height:1}
-button.primary{background:var(--gold);border-color:var(--gold);color:#151a24;font-weight:600}
-form.add{display:flex;gap:8px;flex-wrap:wrap}
-form.add input[type=text]{flex:1 1 200px;min-width:0}
-input[type=text],input[type=date],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
-textarea{width:100%;min-height:84px;resize:vertical}
-.empty{color:var(--muted);font-size:14px;padding:10px 0}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.missions{display:flex;flex-direction:column;gap:14px}
-.mission{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.mission.done{opacity:.7}
-.mhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
-.mtrack{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
-.mtime{font:500 12px var(--mono);color:var(--muted)}
-.mtitle{font:600 18px/1.3 var(--display);text-wrap:balance}
-.mwhy{font-size:13.5px;color:var(--muted);max-width:65ch}
-.mstate{display:inline-block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:5px;border:1px solid currentColor}
-.mstate.done{color:var(--ok)} .mstate.draft_requested,.mstate.drafted{color:var(--warn)} .mstate.snoozed,.mstate.skipped{color:var(--muted)}
+
+/* Missions detail */
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .steps li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}
 .steps li.ok span{text-decoration:line-through;color:var(--muted)}
 details.mat{border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-details.mat summary{cursor:pointer;padding:9px 12px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
+details.mat summary{cursor:pointer;padding:9px 12px;font-weight:500;display:flex;justify-content:space-between;gap:8px;list-style:none}
 details.mat summary::-webkit-details-marker{display:none}
 details.mat summary::after{content:"Show";font:500 11px var(--mono);color:var(--muted);text-transform:uppercase}
 details.mat[open] summary::after{content:"Hide"}
 .matbody{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .matmeta{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
-pre.mtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13.5px/1.55 var(--body);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;max-height:340px;overflow:auto}
-.mactions{display:flex;gap:8px;flex-wrap:wrap}
-.mnote{font-size:13px;color:var(--muted)}
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
-.chatlog{display:flex;flex-direction:column;gap:8px;padding:12px;max-height:360px;overflow-y:auto}
+pre.mtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13.5px/1.55 var(--body);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;max-height:320px;overflow:auto}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mstate{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+details.more>summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+
+/* Burst menu */
+.bursts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.burst{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.burst h3{margin:0 0 4px;font:600 15px var(--display)}
+.burst .row{grid-template-columns:24px 1fr auto;padding:8px 0}
+.burst .list{border-top:none}
+.burst .row:last-child{border-bottom:none}
+form.add{display:flex;gap:8px;flex-wrap:wrap}
+form.add input[type=text]{flex:1 1 200px;min-width:0}
+
+/* Chat */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.chatlog{display:flex;flex-direction:column;gap:8px;padding:12px;max-height:340px;overflow-y:auto}
 .msg{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
 .msg.bot{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
 .msg.me{background:var(--gold-soft);align-self:flex-end;border-bottom-right-radius:4px}
@@ -104,82 +104,161 @@ pre.mtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13.5px/1.55 
 .chips button{font-size:13px;border-radius:999px}
 .chatform{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px;align-items:end}
 .chatform textarea{flex:1;min-width:0;min-height:40px;max-height:140px;resize:none}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px}
-@media (prefers-reduced-motion:no-preference){.bar>i{transition:width .3s}}
+
+/* Panels */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.sched{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.sched dt{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched dd{margin:0;min-width:0}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:38px;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10px var(--mono);color:var(--muted);text-transform:uppercase}
+.dot i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--ink)}
+.dot i.u{background:var(--gold);border-color:var(--gold);color:#151a24}.dot i.l{background:var(--calm);border-color:var(--calm);color:#fff}.dot i.r{border-style:dashed}
+.dot.today i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.big{font:800 clamp(30px,8vw,40px)/1 var(--display);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.kv span:nth-child(even){font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok)}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.goal .track{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.goal .gt{font-weight:600}.goal .gd{font-size:13px;color:var(--muted)}
+details.sec>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"Show";font:500 11px var(--mono);color:var(--muted);text-transform:uppercase}
+details.sec[open]>summary::after{content:"Hide"}
+details.sec[open]>summary{margin-bottom:12px}
+.support li{margin-bottom:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:20}
 </style>
 
 <div class="wrap">
   <header class="day">
-    <div>
-      <div class="date" id="today-date"></div>
-      <h1>Daybook</h1>
-    </div>
-    <div class="status" id="status">Connecting…</div>
+    <div><div class="date" id="today-date"></div><h1>Daybook</h1></div>
+    <div class="status"><span id="energy-pill"></span><span id="status">Connecting…</span></div>
   </header>
 
+  <!-- 1. Start of day -->
+  <section id="start" class="start" hidden aria-labelledby="h-start">
+    <div class="label">Start my day · 2 minutes</div>
+    <h2 id="h-start">How's your energy right now?</h2>
+    <div class="energy" id="energy-btns">
+      <button type="button" data-e="low" aria-pressed="false"><span class="e">🔋</span>Low</button>
+      <button type="button" data-e="ok" aria-pressed="false"><span class="e">🙂</span>Okay</button>
+      <button type="button" data-e="high" aria-pressed="false"><span class="e">⚡</span>High</button>
+    </div>
+    <div id="start-2" hidden>
+      <label for="start-new" class="label">Anything new today? Plans, shifts, worries</label>
+      <textarea id="start-new" rows="2" placeholder="e.g. working 4–9, dinner with Priya at 7, stressed about chem"></textarea>
+    </div>
+    <div class="acts">
+      <button class="primary" type="button" id="start-go" disabled>Show my plan</button>
+      <button class="link" type="button" id="start-skip">Skip, just show me</button>
+    </div>
+  </section>
+
+  <div id="mode" class="mode" hidden></div>
+
+  <!-- 2. Do this now + must-dos -->
+  <section aria-labelledby="h-now" id="now-sec">
+    <div class="sec-head"><h2 id="h-now">Do this now</h2><span class="hint" id="must-count"></span></div>
+    <div id="now"><div class="empty">Loading your day…</div></div>
+    <div id="then-wrap" hidden>
+      <div class="label" style="margin-top:4px" id="then-label">Then</div>
+      <div class="list" id="then"></div>
+    </div>
+  </section>
+
+  <!-- 3. Burst menu -->
+  <section aria-labelledby="h-burst" id="burst-sec">
+    <details class="sec" id="burst-details" open>
+      <summary><h2 id="h-burst">Burst menu</h2><span class="hint">Pick whatever fits your energy</span></summary>
+      <div class="bursts" id="bursts"></div>
+      <form class="add" id="todo-form" style="margin-top:12px">
+        <input type="text" id="todo-text" placeholder="Add a to-do…" aria-label="New to-do" maxlength="200">
+        <select id="todo-bucket" aria-label="How long">
+          <option value="quick">⚡ 5 min</option><option value="focus">🎯 25 min</option><option value="deep">🧠 Deep</option><option value="errand">🚶 Errand / call</option>
+        </select>
+        <button class="primary" type="submit">Add</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- 4. Chat -->
   <section aria-labelledby="h-chat" id="chat-sec">
-    <div class="sec-head"><h2 id="h-chat">Talk it through</h2><button type="button" class="x" id="chat-clear" aria-label="Clear conversation">Clear</button></div>
+    <div class="sec-head"><h2 id="h-chat">Talk it through</h2><button type="button" class="x" id="chat-clear">Clear</button></div>
     <div class="chat">
       <div class="chatlog" id="chatlog" aria-live="polite">
-        <div class="msg bot">Tell me what's on your mind for today: a shift, an errand, something you forgot. I'll add it to your to-dos or missions right away.</div>
+        <div class="msg bot">Tell me what's on your mind: plans, money, a workout, something you forgot. I'll add it where it belongs.</div>
       </div>
       <div class="chips" id="chips">
-        <button type="button">What else should I do today?</button>
-        <button type="button">I'm working 4–9 tonight</button>
+        <button type="button">What should I do next?</button>
         <button type="button">I'm overwhelmed, pick one thing</button>
+        <button type="button">Spent $12 on lunch</button>
       </div>
       <form class="chatform" id="chatform">
-        <textarea id="chatin" rows="1" placeholder="e.g. need to email my chem TA and pick up a prescription" aria-label="Message"></textarea>
+        <textarea id="chatin" rows="1" placeholder="e.g. dinner with Priya Fri 7pm, dashed 2 hrs made $46" aria-label="Message"></textarea>
         <button class="primary" type="submit" id="chatsend">Send</button>
         <button type="button" id="chatstop" hidden>Stop</button>
       </form>
     </div>
   </section>
 
-  <section aria-labelledby="h-missions">
-    <div class="sec-head"><h2 id="h-missions">Today's missions</h2><span class="hint" id="streak"></span></div>
-    <div id="missions" class="missions"><div class="empty">Each morning, 1–2 missions for internships and side income show up here with everything you need to finish them.</div></div>
+  <!-- 5. Today + Body -->
+  <div class="grid2">
+    <section aria-labelledby="h-today" class="card">
+      <div class="sec-head"><h2 id="h-today">Today &amp; plans</h2><span class="hint" id="brief-updated"></span></div>
+      <div id="brief-headline" class="hint"></div>
+      <dl class="sched" id="sched"></dl>
+      <div id="plans"></div>
+      <div><label class="label" for="shifts">This week's shifts</label>
+        <textarea id="shifts" rows="2" placeholder="e.g. Mon 4–9pm, Wed 12–6pm"></textarea>
+        <div class="acts" style="margin-top:6px"><button type="button" id="save-shifts">Save shifts</button></div></div>
+    </section>
+    <section aria-labelledby="h-body" class="card">
+      <div class="sec-head"><h2 id="h-body">Workouts</h2><span class="hint" id="wk-count"></span></div>
+      <div class="dots" id="dots"></div>
+      <div class="hint" id="wk-next"></div>
+      <div class="acts">
+        <button type="button" data-w="upper">Upper</button><button type="button" data-w="lower">Lower</button><button type="button" data-w="rest">Rest</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. Money -->
+  <section aria-labelledby="h-money" class="card" id="money">
+    <div class="sec-head"><h2 id="h-money">Money</h2><span class="hint">Capital One = yours · BofA + Dad's card = family</span></div>
+    <div id="money-body"><div class="empty">Your money summary shows up after the first Sunday money check, or as soon as you log something in the chat ("spent $12 on lunch", "got $60 tutoring").</div></div>
   </section>
 
-  <section aria-labelledby="h-today">
-    <div class="sec-head"><h2 id="h-today">Today</h2><span class="hint" id="brief-updated"></span></div>
-    <div class="brief" id="brief">
-      <div class="headline">Your 7:30am brief shows up here each morning: classes, shifts, what's due and the next moves on your long-term goals.</div>
-    </div>
-  </section>
-
+  <!-- 7. School -->
   <section aria-labelledby="h-due">
-    <div class="sec-head"><h2 id="h-due">Due soon</h2><span class="hint">From Canvas · tick when submitted</span></div>
-    <div class="filters" id="due-filter">
-      <button type="button" data-f="14" aria-pressed="true">Next 2 weeks</button>
-      <button type="button" data-f="all" aria-pressed="false">All open</button>
-      <button type="button" data-f="done" aria-pressed="false">Done</button>
-    </div>
-    <div class="list" id="due-list"><div class="empty">Canvas assignments appear here once synced.</div></div>
+    <details class="sec" open>
+      <summary><h2 id="h-due">School: due soon</h2><span class="hint">From Canvas</span></summary>
+      <div class="list" id="due-list"><div class="empty">Canvas assignments appear here once synced.</div></div>
+    </details>
   </section>
 
+  <!-- 8. Goals -->
   <section aria-labelledby="h-goals">
-    <div class="sec-head"><h2 id="h-goals">Long-term goals</h2><span class="hint">T10 law · jobs · side income</span></div>
-    <div class="goals" id="goals"><div class="empty">Your goal tracks appear here once set up.</div></div>
+    <details class="sec">
+      <summary><h2 id="h-goals">Long-term goals</h2><span class="hint">Independence · law · jobs · income</span></summary>
+      <div class="goals" id="goals"></div>
+    </details>
   </section>
 
-  <section aria-labelledby="h-todo">
-    <div class="sec-head"><h2 id="h-todo">To-dos</h2><span class="hint">Personal tasks, plus action items from Gmail</span></div>
-    <form class="add" id="todo-form">
-      <input type="text" id="todo-text" placeholder="Add a to-do…" aria-label="New to-do" maxlength="200">
-      <select id="todo-track" aria-label="Track">
-        <option>Personal</option><option>School</option><option>Law school</option><option>Jobs</option><option>YouTube</option>
-      </select>
-      <input type="date" id="todo-due" aria-label="Due date">
-      <button class="primary" type="submit">Add</button>
-    </form>
-    <div class="list" id="todo-list"><div class="empty">Nothing yet. Add your first to-do above.</div></div>
-  </section>
-
-  <section aria-labelledby="h-shifts">
-    <div class="sec-head"><h2 id="h-shifts">This week's shifts</h2><span class="hint">Claude plans study time around these</span></div>
-    <textarea id="shifts" placeholder="e.g. Mon 4–9pm, Wed 12–6pm, Sat 9–3"></textarea>
-    <div><button type="button" id="save-shifts">Save shifts</button></div>
+  <!-- 9. Support -->
+  <section aria-labelledby="h-support">
+    <details class="sec">
+      <summary><h2 id="h-support">Support</h2><span class="hint">For hard days</span></summary>
+      <div class="card support">
+        <ul style="margin:0;padding-left:18px">
+          <li><strong>VCU University Counseling Services:</strong> free for students, including same-day support. They can also write the letter a dependency override usually needs. <a href="https://counseling.vcu.edu/" target="_blank" rel="noopener">counseling.vcu.edu</a></li>
+          <li><strong>VCU Student Financial Services:</strong> dependency override form, emergency aid, spring tuition questions. <span>(804) 828-1550</span> or Navigate. <a href="https://sfs.vcu.edu/financial-aid/how-aid-works" target="_blank" rel="noopener">sfs.vcu.edu</a></li>
+          <li><strong>988 Suicide &amp; Crisis Lifeline:</strong> call or text <span>988</span>, any time, for anything that feels like too much.</li>
+        </ul>
+        <div class="hint">Hard weeks are part of it. Low-battery days still count.</div>
+      </div>
+    </details>
   </section>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -188,182 +267,298 @@ pre.mtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13.5px/1.55 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const now=()=>new Date();
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayStr=()=>ymd(now());
+const money$=n=>(n<0?"−":"")+"$"+Math.abs(Math.round(n)).toLocaleString();
 $("#today-date").textContent=now().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
 function dueLabel(iso){
-  if(!iso) return {txt:"",cls:""};
+  if(!iso) return {txt:"",cls:"",days:99};
   const d=new Date(iso), n=now();
   const days=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
   const time=d.getHours()||d.getMinutes()? d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):"";
-  let txt= days<0?`${-days}d late`: days===0?`Today ${time}`: days===1?`Tomorrow ${time}`: days<7? d.toLocaleDateString(undefined,{weekday:"short"})+" "+time : d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
-  return {txt:txt.trim(),cls: days<=1?"crit": days<=3?"warn":"" ,days};
+  const txt= days<0?`${-days}d late`: days===0?`Today ${time}`: days===1?`Tomorrow ${time}`: days<7? d.toLocaleDateString(undefined,{weekday:"short"})+" "+time : d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+  return {txt:txt.trim(),cls: days<=1?"crit": days<=3?"warn":"",days};
 }
+const weekStart=()=>{const d=now();const k=(d.getDay()+6)%7;const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k);return m};
 
-let db=null, dueRows=[], dueFilter="14";
-function renderDue(){
-  const el=$("#due-list");
-  let rows=dueRows.slice();
-  if(dueFilter==="done") rows=rows.filter(r=>r.done);
-  else{ rows=rows.filter(r=>!r.done); if(dueFilter==="14") rows=rows.filter(r=>{const l=dueLabel(r.due);return l.days<=14}); }
-  if(!rows.length){el.innerHTML=`<div class="empty">${dueFilter==="done"?"Nothing ticked off yet.":"Nothing due in this window."}</div>`;return}
-  el.innerHTML=rows.map(r=>{const l=dueLabel(r.due);return `<div class="row ${r.done?"done":""}">
-    <input type="checkbox" id="d-${esc(r.id)}" data-id="${esc(r.id)}" ${r.done?"checked":""} aria-label="Mark ${esc(r.title)} done">
-    <label class="main" for="d-${esc(r.id)}"><div class="t">${esc(r.title)}</div><div class="sub">${esc(r.course||"")}${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Open in Canvas</a>`:""}</div></label>
-    <span class="due ${l.cls}">${esc(l.txt)}</span></div>`}).join("");
+let db=null, sample=null, mcp=null;
+let S={day:null,missions:[],deadlines:[],todos:[],goals:[],brief:null,shifts:"",workouts:[],money:[],moneyCfg:null,plans:[]};
+const render=()=>{renderStart();renderMode();renderNow();renderBursts();renderBrief();renderWorkouts();renderMoney();renderDue();renderGoals()};
+
+/* ---------- Start of day ---------- */
+let pickedEnergy=null;
+const energy=()=>S.day?.energy||"ok";
+const low=()=>energy()==="low";
+function renderStart(){
+  const started=S.day&&S.day.date===todayStr()&&(S.day.startedAt||S.day.skipped);
+  $("#start").hidden=!!started||!db;
+  const e=S.day?.date===todayStr()?S.day.energy:null;
+  $("#energy-pill").textContent=e==="low"?"🔋 Low battery":e==="high"?"⚡ High energy":e==="ok"?"🙂 Okay":"";
 }
-$("#due-list").addEventListener("change",e=>{const id=e.target.dataset.id;if(id&&db) db.doc("deadlines/"+id).update({done:e.target.checked}).catch(()=>toast("Couldn't save. Check your connection."))});
-$("#due-filter").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;dueFilter=f;document.querySelectorAll("#due-filter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));renderDue()});
-
-function renderBrief(b){
-  if(!b) return;
-  const sched=(b.schedule||[]).map(s=>`<dt>${esc(s.time)}</dt><dd>${esc(s.title)}${s.kind?`<span class="kind">${esc(s.kind)}</span>`:""}</dd>`).join("");
-  const list=(a)=>`<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  $("#brief").innerHTML=`<div class="headline">${esc(b.headline||"")}</div>
-    ${sched?`<div><div class="label">Schedule</div><dl class="sched">${sched}</dl></div>`:""}
-    ${(b.focus||[]).length?`<div><div class="label">Top 3 today</div>${list(b.focus)}</div>`:""}
-    ${(b.coach||[]).length?`<div><div class="label">Coach's note</div>${list(b.coach)}</div>`:""}`;
-  if(b.updatedAt) $("#brief-updated").textContent="Updated "+new Date(b.updatedAt).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"});
+$("#energy-btns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pickedEnergy=b.dataset.e;
+  document.querySelectorAll("#energy-btns button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#start-2").hidden=false;$("#start-go").disabled=false;$("#start-new").focus()});
+async function startDay(skip){
+  if(!db)return;
+  const note=skip?"":$("#start-new").value.trim();
+  await db.doc("days/"+todayStr()).set({date:todayStr(),energy:skip?(S.day?.energy||"ok"):(pickedEnergy||"ok"),note,startedAt:skip?null:new Date().toISOString(),skipped:!!skip,updatedAt:new Date().toISOString()}).catch(()=>toast("Couldn't save. Check your connection."));
+  if(note) sendChat("Start of my day. Energy: "+(pickedEnergy||"ok")+". New today: "+note);
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-let goalRows=[];
-function renderGoals(){
-  const el=$("#goals");
-  if(!goalRows.length){el.innerHTML=`<div class="empty">Your goal tracks appear here once set up.</div>`;return}
-  el.innerHTML=goalRows.map(g=>{const p=Math.max(0,Math.min(100,+g.progress||0));return `<article class="goal">
-    <div class="track">${esc(g.track)}</div><div class="gt">${esc(g.title)}</div>
-    ${g.detail?`<div class="gd">${esc(g.detail)}</div>`:""}
-    ${g.next?`<div class="gd"><strong>Next:</strong> ${esc(g.next)}</div>`:""}
-    <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(g.title)} progress"><i style="width:${p}%"></i></div>
-    <div class="gfoot"><span>${p}%${g.due?` · by ${esc(new Date(g.due+"T12:00").toLocaleDateString(undefined,{month:"short",year:"numeric"}))}`:""}</span>
-    <span class="step"><button type="button" data-g="${esc(g.id)}" data-d="-10" aria-label="Decrease progress">−</button><button type="button" data-g="${esc(g.id)}" data-d="10" aria-label="Increase progress">+</button></span></div></article>`}).join("");
+$("#start-go").addEventListener("click",()=>startDay(false));
+$("#start-skip").addEventListener("click",()=>startDay(true));
+function renderMode(){
+  const m=$("#mode");
+  if(!(S.day&&S.day.date===todayStr())){m.hidden=true;return}
+  m.hidden=false;
+  m.innerHTML=low()?`<span><strong>Low-battery mode.</strong> One must-do and one easy win. That's a full day today.</span><button type="button" class="link" data-setenergy="ok">I've got more in me</button>`
+    :`<span>${energy()==="high"?"⚡ Big energy day. Ride it: must-dos first, then deep work.":"Full plan today. Must-dos first, then pick from the burst menu."}</span><button type="button" class="link" data-setenergy="low">Switch to low battery</button>`;
 }
-$("#goals").addEventListener("click",e=>{const id=e.target.dataset.g;if(!id||!db)return;const g=goalRows.find(x=>x.id===id);const p=Math.max(0,Math.min(100,(+g.progress||0)+(+e.target.dataset.d)));db.doc("goals/"+id).update({progress:p}).catch(()=>toast("Couldn't save. Check your connection."))});
+$("#mode").addEventListener("click",e=>{const v=e.target.dataset.setenergy;if(v&&db)db.doc("days/"+todayStr()).update({energy:v}).catch(()=>toast("Couldn't save."))});
 
-let todoRows=[];
-function renderTodos(){
-  const el=$("#todo-list");
-  const rows=todoRows.slice().sort((a,b)=>(a.done-b.done)||((a.due||"9")>(b.due||"9")?1:-1));
-  if(!rows.length){el.innerHTML=`<div class="empty">Nothing yet. Add your first to-do above.</div>`;return}
-  el.innerHTML=rows.map(r=>{const l=dueLabel(r.due?r.due+"T00:00":null);return `<div class="row ${r.done?"done":""}">
-    <input type="checkbox" id="t-${esc(r.id)}" data-id="${esc(r.id)}" ${r.done?"checked":""} aria-label="Mark ${esc(r.text)} done">
-    <label class="main" for="t-${esc(r.id)}"><div class="t">${esc(r.text)}</div><div class="sub">${esc(r.track||"")}${r.source?` · ${esc(r.source)}`:""}</div></label>
-    <span style="display:flex;gap:4px;align-items:center">${l.txt?`<span class="due ${r.done?"":l.cls}">${esc(l.txt)}</span>`:""}<button class="x" type="button" data-del="${esc(r.id)}" aria-label="Delete ${esc(r.text)}">×</button></span></div>`}).join("");
+/* ---------- Must-dos ---------- */
+const TRACK_RANK={"Getting independent":0,"Jobs":1,"Law internships":2,"Side income":3,"Side income · YouTube":3,"School":1};
+function mustItems(){
+  const t=todayStr(), items=[];
+  S.deadlines.filter(r=>!r.done).forEach(r=>{const l=dueLabel(r.due);if(l.days<=1)items.push({kind:"deadline",id:r.id,title:r.title,sub:r.course,device:"laptop",score:l.days<=0?0:20,due:l,url:r.url})});
+  S.missions.filter(m=>(m.date===t||(m.date<t&&["todo","drafted","draft_requested"].includes(m.status)))&&m.status!=="done"&&m.status!=="skipped"&&m.status!=="snoozed")
+    .forEach(m=>items.push({kind:"mission",id:m.id,m,title:m.title,sub:m.track+(m.minutes?` · ~${m.minutes} min`:""),device:m.device||"laptop",score:10+(TRACK_RANK[m.track]??5)+(m.order||0)/10}));
+  S.deadlines.filter(r=>!r.done).forEach(r=>{const l=dueLabel(r.due);if(l.days===2)items.push({kind:"deadline",id:r.id,title:r.title,sub:r.course,device:"laptop",score:30,due:l,url:r.url})});
+  S.todos.filter(x=>!x.done&&(x.must||(x.due&&x.due<=t))).forEach(x=>items.push({kind:"todo",id:x.id,title:x.text,sub:x.track,device:x.device||"phone",score:40,due:x.due?dueLabel(x.due+"T00:00"):null}));
+  items.sort((a,b)=>a.score-b.score);
+  return items;
 }
-$("#todo-list").addEventListener("change",e=>{const id=e.target.dataset.id;if(id&&db) db.doc("todos/"+id).update({done:e.target.checked}).catch(()=>toast("Couldn't save."))});
-$("#todo-list").addEventListener("click",e=>{const id=e.target.dataset.del;if(id&&db) db.doc("todos/"+id).delete().then(()=>toast("Deleted")).catch(()=>toast("Couldn't delete."))});
-$("#todo-form").addEventListener("submit",e=>{e.preventDefault();const text=$("#todo-text").value.trim();if(!text||!db)return;
-  db.collection("todos").add({text,track:$("#todo-track").value,due:$("#todo-due").value||null,done:false,createdAt:new Date().toISOString()})
-    .then(()=>{$("#todo-text").value="";$("#todo-due").value="";toast("Added")}).catch(()=>toast("Couldn't add. Check your connection."))});
-
-let missionRows=[];
-const todayStr=()=>{const d=now();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const STATE={todo:"",done:"Done",draft_requested:"Claude is drafting",drafted:"Drafts ready in Gmail",snoozed:"Moved to tomorrow",skipped:"Skipped"};
-function renderMissions(){
-  const el=$("#missions"), t=todayStr();
-  const rows=missionRows.filter(m=>m.date===t||(m.date<t&&["todo","draft_requested","drafted"].includes(m.status))).sort((a,b)=>(a.order??9)-(b.order??9));
-  const done=missionRows.filter(m=>m.status==="done").length;
-  $("#streak").textContent=done?`${done} mission${done>1?"s":""} done so far`:"";
-  if(!rows.length){el.innerHTML=`<div class="empty">No missions today. New ones arrive with the 7am brief.</div>`;return}
-  el.innerHTML=rows.map(m=>{
-    const st=m.status||"todo";
-    const steps=(m.steps||[]).map((s,i)=>`<li class="${s.done?"ok":""}"><input type="checkbox" id="ms-${esc(m.id)}-${i}" data-m="${esc(m.id)}" data-step="${i}" ${s.done?"checked":""}><label for="ms-${esc(m.id)}-${i}"><span>${esc(s.text)}</span></label></li>`).join("");
-    const mats=(m.materials||[]).map((x,i)=>`<details class="mat" ${i===0&&st==="todo"?"open":""}><summary>${esc(x.label)}</summary><div class="matbody">
+function easyWin(exclude){return S.todos.filter(x=>!x.done&&(x.bucket||"quick")==="quick"&&!exclude.has("todo:"+x.id))[0]}
+const devTag=d=>d==="laptop"?`<span class="tag">💻 laptop</span>`:`<span class="tag">📱 phone</span>`;
+function missionDetail(m){
+  const st=m.status||"todo";
+  const steps=(m.steps||[]).map((s,i)=>`<li class="${s.done?"ok":""}"><input type="checkbox" id="ms-${esc(m.id)}-${i}" data-m="${esc(m.id)}" data-step="${i}" ${s.done?"checked":""}><label for="ms-${esc(m.id)}-${i}"><span>${esc(s.text)}</span></label></li>`).join("");
+  const mats=(m.materials||[]).map((x,i)=>`<details class="mat"><summary>${esc(x.label)}</summary><div class="matbody">
       ${x.to?`<div class="matmeta">To: ${esc(x.to)}</div>`:""}${x.subject?`<div class="matmeta">Subject: ${esc(x.subject)}</div>`:""}
       ${x.text?`<pre class="mtext" id="mt-${esc(m.id)}-${i}">${esc(x.text)}</pre>`:""}
-      <div class="mactions">${x.text?`<button type="button" data-copy="mt-${esc(m.id)}-${i}">Copy</button>`:""}${x.subject?`<button type="button" data-copytext="${esc(x.subject)}">Copy subject</button>`:""}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Open link</a>`:""}</div></div></details>`).join("");
-    return `<article class="mission ${st==="done"?"done":""}">
-      <div class="mhead"><span class="mtrack">${esc(m.track)}</span><span class="mtime">${m.minutes?`~${esc(m.minutes)} min`:""}${m.date<t?" · from "+esc(new Date(m.date+"T12:00").toLocaleDateString(undefined,{weekday:"short"})):""}</span></div>
-      <div class="mtitle">${esc(m.title)}</div>
-      ${STATE[st]?`<div><span class="mstate ${esc(st)}">${esc(STATE[st])}</span></div>`:""}
-      ${m.why?`<div class="mwhy">${esc(m.why)}</div>`:""}
-      ${steps?`<ul class="steps">${steps}</ul>`:""}
-      ${mats}
-      ${m.note?`<div class="mnote">${esc(m.note)}</div>`:""}
-      <div class="mactions">
-        ${st!=="done"?`<button class="primary" type="button" data-ms="${esc(m.id)}" data-to="done">Done</button>`:`<button type="button" data-ms="${esc(m.id)}" data-to="todo">Undo</button>`}
-        ${m.canDraft&&st==="todo"?`<button type="button" data-ms="${esc(m.id)}" data-to="draft_requested">Draft it for me</button>`:""}
-        ${st==="todo"||st==="drafted"?`<button type="button" data-ms="${esc(m.id)}" data-to="snoozed">Not today</button>`:""}
-      </div></article>`}).join("");
+      <div class="acts">${x.text?`<button type="button" data-copy="mt-${esc(m.id)}-${i}">Copy</button>`:""}${x.subject?`<button type="button" data-copytext="${esc(x.subject)}">Copy subject</button>`:""}${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Open link</a>`:""}</div></div></details>`).join("");
+  const stTxt={draft_requested:"Claude is drafting this",drafted:"Draft is in your Gmail"}[st];
+  return `${stTxt?`<div class="mstate">${esc(stTxt)}</div>`:""}${m.why?`<div class="sub">${esc(m.why)}</div>`:""}${steps?`<ul class="steps">${steps}</ul>`:""}${mats}${m.note?`<div class="hint">${esc(m.note)}</div>`:""}`;
 }
-$("#missions").addEventListener("change",e=>{const id=e.target.dataset.m;if(!id||!db)return;const m=missionRows.find(x=>x.id===id);const steps=(m.steps||[]).map((s,i)=>i===+e.target.dataset.step?{...s,done:e.target.checked}:s);
-  db.doc("missions/"+id).update({steps,updatedAt:new Date().toISOString()}).catch(()=>toast("Couldn't save."))});
-$("#missions").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  const copy=(txt)=>navigator.clipboard.writeText(txt).then(()=>toast("Copied")).catch(()=>toast("Select the text and copy it by hand"));
+function renderNow(){
+  if(!db){return}
+  let items=mustItems();
+  const cap=low()?1:3;
+  const shown=items.slice(0,cap);
+  $("#must-count").textContent=items.length>cap&&!low()?`${items.length-cap} more waiting`:"";
+  const el=$("#now");
+  if(!shown.length){
+    el.innerHTML=`<div class="now"><div class="t">Nothing urgent. 🎉</div><div class="sub">Pick anything from the burst menu, or take the win and rest.</div></div>`;
+    $("#then-wrap").hidden=true;return;
+  }
+  const a=shown[0];
+  const starter=a.kind==="mission"?(a.m.starter||firstStep(a.m)):a.kind==="deadline"?"Open it in Canvas and do the first question only.":"";
+  el.innerHTML=`<div class="now">
+    <div class="acts">${devTag(a.device)}${a.due?.txt?`<span class="due ${a.due.cls}">${esc(a.due.txt)}</span>`:""}<span class="hint">${esc(a.sub||"")}</span></div>
+    <div class="t">${esc(a.title)}</div>
+    ${starter?`<div class="starter">${a.device==="laptop"?"Laptop open? First 2 minutes: ":"Start with: "}${esc(starter)}</div>`:""}
+    ${a.kind==="mission"?missionDetail(a.m):""}
+    <div class="acts"><button class="primary" type="button" data-done="${a.kind}:${esc(a.id)}">Done</button>
+    ${a.kind==="mission"&&a.m.canDraft&&(a.m.status||"todo")==="todo"?`<button type="button" data-ms="${esc(a.id)}" data-to="draft_requested">Draft it for me</button>`:""}
+    ${a.kind==="mission"?`<button type="button" class="link" data-ms="${esc(a.id)}" data-to="snoozed">Not today</button>`:""}
+    ${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Open in Canvas</a>`:""}</div></div>`;
+  let rest=shown.slice(1);
+  const excl=new Set(shown.map(x=>x.kind+":"+x.id));
+  if(low()){const w=easyWin(excl);rest=w?[{kind:"todo",id:w.id,title:w.text,sub:"Easy win",device:w.device||"phone"}]:[];$("#then-label").textContent="Easy win"}else $("#then-label").textContent="Then";
+  $("#then-wrap").hidden=!rest.length;
+  $("#then").innerHTML=rest.map(x=>`<div class="row"><input type="checkbox" id="mu-${esc(x.kind)}-${esc(x.id)}" data-done="${x.kind}:${esc(x.id)}" aria-label="Done: ${esc(x.title)}">
+     <label class="main" for="mu-${esc(x.kind)}-${esc(x.id)}"><div class="t">${esc(x.title)}</div><div class="sub">${esc(x.sub||"")}</div></label>
+     <span class="acts">${x.due?.txt?`<span class="due ${x.due.cls}">${esc(x.due.txt)}</span>`:""}${devTag(x.device)}</span>
+     ${x.kind==="mission"?`<details class="more" style="grid-column:2/4"><summary>Show steps and materials</summary>${missionDetail(x.m)}<div class="acts">${x.m.canDraft&&(x.m.status||"todo")==="todo"?`<button type="button" data-ms="${esc(x.id)}" data-to="draft_requested">Draft it for me</button>`:""}<button type="button" class="link" data-ms="${esc(x.id)}" data-to="snoozed">Not today</button></div></details>`:""}</div>`).join("");
+}
+function firstStep(m){const s=(m.steps||[]).find(s=>!s.done);return s?s.text:""}
+async function markDone(key,val=true){
+  const [kind,id]=key.split(/:(.+)/);
+  const ref=kind==="mission"?db.doc("missions/"+id):kind==="deadline"?db.doc("deadlines/"+id):db.doc("todos/"+id);
+  const patch=kind==="mission"?{status:val?"done":"todo",updatedAt:new Date().toISOString()}:{done:val};
+  await ref.update(patch).then(()=>toast(val?"Done. Nice.":"Reopened")).catch(()=>toast("Couldn't save."));
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!db)return;
+  const copy=t=>navigator.clipboard.writeText(t).then(()=>toast("Copied")).catch(()=>toast("Select the text and copy it by hand"));
   if(b.dataset.copy){copy($("#"+b.dataset.copy).textContent);return}
   if(b.dataset.copytext){copy(b.dataset.copytext);return}
-  const id=b.dataset.ms;if(!id||!db)return;const to=b.dataset.to;
-  const msg={done:"Nice. Marked done.",draft_requested:"Got it. Drafts will be in Gmail by the next check-in.",snoozed:"Moved to tomorrow.",todo:"Reopened."}[to];
-  db.doc("missions/"+id).update({status:to,updatedAt:new Date().toISOString()}).then(()=>toast(msg)).catch(()=>toast("Couldn't save."))});
+  if(b.dataset.done){markDone(b.dataset.done);return}
+  if(b.dataset.ms){const to=b.dataset.to;db.doc("missions/"+b.dataset.ms).update({status:to,updatedAt:new Date().toISOString()}).then(()=>toast({draft_requested:"Got it. The draft will be in Gmail by the next check-in.",snoozed:"Moved to tomorrow."}[to]||"Saved")).catch(()=>toast("Couldn't save."));return}
+  if(b.dataset.w){logWorkout(b.dataset.w);return}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;if(!db)return;
+  if(t.dataset.done&&t.type==="checkbox"){markDone(t.dataset.done,t.checked);return}
+  if(t.dataset.m){const m=S.missions.find(x=>x.id===t.dataset.m);const steps=(m.steps||[]).map((s,i)=>i===+t.dataset.step?{...s,done:t.checked}:s);db.doc("missions/"+m.id).update({steps,updatedAt:new Date().toISOString()}).catch(()=>toast("Couldn't save."));return}
+  if(t.dataset.todo){db.doc("todos/"+t.dataset.todo).update({done:t.checked}).catch(()=>toast("Couldn't save."))}
+});
+
+/* ---------- Burst menu ---------- */
+const BUCKETS=[["quick","⚡ 5-min wins"],["focus","🎯 25-min focus"],["deep","🧠 Deep work (10pm+)"],["errand","🚶 Errands & calls"]];
+function renderBursts(){
+  if(!db)return;
+  const must=new Set(mustItems().slice(0,low()?1:3).filter(x=>x.kind==="todo").map(x=>x.id));
+  const open=S.todos.filter(x=>!x.done&&!must.has(x.id));
+  $("#burst-details").open=!low();
+  $("#bursts").innerHTML=BUCKETS.map(([k,name])=>{
+    const rows=open.filter(x=>(x.bucket||"quick")===k);
+    return `<div class="burst"><h3>${name}</h3>${rows.length?`<div class="list">${rows.map(x=>{const l=dueLabel(x.due?x.due+"T00:00":null);return `<div class="row"><input type="checkbox" id="b-${esc(x.id)}" data-todo="${esc(x.id)}" aria-label="Done: ${esc(x.text)}"><label class="main" for="b-${esc(x.id)}"><div class="t">${esc(x.text)}</div><div class="sub">${esc(x.track||"")}</div></label><span class="acts">${l.txt?`<span class="due ${l.cls}">${esc(l.txt)}</span>`:""}${devTag(x.device||"phone")}</span></div>`}).join("")}</div>`:`<div class="empty">Nothing here.</div>`}</div>`}).join("");
+}
+$("#todo-form").addEventListener("submit",e=>{e.preventDefault();const text=$("#todo-text").value.trim();if(!text||!db)return;const bucket=$("#todo-bucket").value;
+  db.collection("todos").add({text,track:"Personal",bucket,device:bucket==="errand"?"phone":"laptop",due:null,done:false,createdAt:new Date().toISOString(),source:"Page"}).then(()=>{$("#todo-text").value="";toast("Added")}).catch(()=>toast("Couldn't add."))});
+
+/* ---------- Today & plans ---------- */
+function renderBrief(){
+  const b=S.brief;
+  $("#brief-headline").textContent=b?.headline||"";
+  $("#sched").innerHTML=(b?.schedule||[]).map(s=>`<dt>${esc(s.time)}</dt><dd>${esc(s.title)}</dd>`).join("");
+  if(b?.updatedAt)$("#brief-updated").textContent="Updated "+new Date(b.updatedAt).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"});
+  const t=todayStr(), wk=ymd(new Date(Date.now()+7*864e5));
+  const plans=S.plans.filter(p=>p.date>=t&&p.date<=wk).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+  $("#plans").innerHTML=plans.length?`<div class="label">Plans this week</div><dl class="sched">${plans.map(p=>`<dt>${esc(new Date(p.start).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"}))}</dt><dd>${esc(p.title)}${p.location?` · ${esc(p.location)}`:""}</dd>`).join("")}</dl>`:"";
+}
+$("#save-shifts").addEventListener("click",()=>{if(!db)return;db.doc("week/shifts").set({text:$("#shifts").value,updatedAt:new Date().toISOString()}).then(()=>toast("Shifts saved")).catch(()=>toast("Couldn't save shifts."))});
+
+/* ---------- Workouts ---------- */
+function weekWorkouts(){const ws=ymd(weekStart());return S.workouts.filter(w=>w.date>=ws)}
+function nextWorkout(){const last=S.workouts.filter(w=>w.type!=="rest").sort((a,b)=>(b.at||"").localeCompare(a.at||""))[0];return last?.type==="upper"?"lower":"upper"}
+function renderWorkouts(){
+  const ws=weekStart(), list=weekWorkouts(), t=todayStr();
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i);const k=ymd(d);const w=list.filter(x=>x.date===k).pop();
+    return `<div class="dot ${k===t?"today":""}"><i class="${w?w.type[0]:""}">${w?w.type[0].toUpperCase():""}</i>${d.toLocaleDateString(undefined,{weekday:"narrow"})}</div>`}).join("");
+  $("#dots").innerHTML=days;
+  const n=list.filter(w=>w.type!=="rest").length;
+  $("#wk-count").textContent=`${n} of 4${n>=5?" · bonus!":""}`;
+  $("#wk-next").textContent=n>=4?"Target hit this week. Anything more is a bonus.":`Next up: ${nextWorkout()} body. Rest when you need it, it never counts against you.`;
+}
+async function logWorkout(type){
+  if(!db)return;const t=todayStr();
+  const existing=S.workouts.find(w=>w.date===t);
+  const ref=existing?db.doc("workouts/"+existing.id):db.doc("workouts/"+t);
+  await ref.set({date:t,type,at:new Date().toISOString()}).then(()=>toast(type==="rest"?"Rest day logged. Good call.":`${type[0].toUpperCase()+type.slice(1)} body logged 💪`)).catch(()=>toast("Couldn't save."));
+}
+
+/* ---------- Money ---------- */
+function renderMoney(){
+  const cfg=S.moneyCfg||{}, ws=ymd(weekStart());
+  const mine=S.money.filter(x=>(x.account||"mine")==="mine");
+  const wk=mine.filter(x=>x.date>=ws);
+  const earned=wk.filter(x=>x.dir==="in"&&x.category!=="transfer").reduce((a,x)=>a+(+x.amount||0),0);
+  const spent=wk.filter(x=>x.dir==="out"&&x.category!=="savings"&&x.category!=="transfer").reduce((a,x)=>a+(+x.amount||0),0);
+  const saved=wk.filter(x=>x.category==="savings").reduce((a,x)=>a+(+x.amount||0),0);
+  const review=S.money.filter(x=>x.needsReview).length;
+  if(!S.money.length&&!S.moneyCfg){return}
+  const safe=cfg.weeklyBudget!=null?(+cfg.weeklyBudget-spent):null;
+  const buf=+cfg.bufferSaved||0, goal=+cfg.bufferGoal||300;
+  const bySrc={};mine.filter(x=>x.dir==="in"&&x.category!=="transfer"&&x.date>=ymd(new Date(now().getFullYear(),now().getMonth(),1))).forEach(x=>{bySrc[x.source||"Other"]=(bySrc[x.source||"Other"]||0)+(+x.amount||0)});
+  $("#money-body").innerHTML=`<div class="grid2">
+    <div><div class="label">Safe to spend this week</div><div class="big">${safe==null?"—":money$(safe)}</div><div class="hint">${safe==null?"Set on your first Sunday money check.":"Left after bills, savings and what you've spent since Monday."}</div></div>
+    <div class="kv"><span>Earned this week</span><span>${money$(earned)}</span><span>Spent this week</span><span>${money$(spent)}</span><span>Saved this week</span><span>${money$(saved)}</span></div>
+  </div>
+  <div><div class="acts" style="justify-content:space-between"><span class="label">$${goal} buffer · 10% of every gig payment</span><span class="hint">${money$(buf)} of ${money$(goal)}</span></div><div class="bar" role="progressbar" aria-valuenow="${Math.round(buf)}" aria-valuemin="0" aria-valuemax="${goal}" aria-label="Buffer progress"><i style="width:${Math.min(100,buf/goal*100)}%"></i></div></div>
+  ${Object.keys(bySrc).length?`<div><div class="label">Earned this month by source</div><div class="kv">${Object.entries(bySrc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)}</span><span>${money$(v)}</span>`).join("")}</div></div>`:""}
+  <div class="kv"><span>Roth IRA</span><span>${cfg.rothOpened?`Open · ${money$(+cfg.rothContributed||0)} in`:"Not opened yet"}</span>${cfg.taxSetAside!=null?`<span>Set aside for taxes</span><span>${money$(+cfg.taxSetAside)}</span>`:""}</div>
+  ${review?`<div class="hint">${review} transaction${review>1?"s":""} to explain at Sunday's money check.</div>`:""}`;
+}
+
+/* ---------- School & goals ---------- */
+function renderDue(){
+  const rows=S.deadlines.filter(r=>!r.done&&dueLabel(r.due).days<=14);
+  $("#due-list").innerHTML=rows.length?rows.map(r=>{const l=dueLabel(r.due);return `<div class="row"><input type="checkbox" id="d-${esc(r.id)}" data-done="deadline:${esc(r.id)}" aria-label="Mark ${esc(r.title)} done">
+    <label class="main" for="d-${esc(r.id)}"><div class="t">${esc(r.title)}</div><div class="sub">${esc(r.course||"")}${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Canvas</a>`:""}</div></label><span class="due ${l.cls}">${esc(l.txt)}</span></div>`}).join(""):`<div class="empty">Nothing due in the next 2 weeks.</div>`;
+}
+function renderGoals(){
+  $("#goals").innerHTML=S.goals.length?S.goals.map(g=>{const p=Math.max(0,Math.min(100,+g.progress||0));return `<article class="card goal"><div class="track">${esc(g.track)}</div><div class="gt">${esc(g.title)}</div>${g.next?`<div class="gd"><strong>Next:</strong> ${esc(g.next)}</div>`:""}<div class="bar"><i style="width:${p}%;background:var(--gold)"></i></div></article>`}).join(""):`<div class="empty">No goals yet.</div>`;
+}
 
 /* ---------- Chat ---------- */
-let sample=null, turns=[], chatCtl=null, shiftsText="";
+let turns=[], chatCtl=null;
 try{turns=JSON.parse(localStorage.getItem("daybook-chat")||"[]").slice(-20)}catch(e){turns=[]}
 function saveTurns(){try{localStorage.setItem("daybook-chat",JSON.stringify(turns.slice(-20)))}catch(e){}}
 function addMsg(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;$("#chatlog").appendChild(d);$("#chatlog").scrollTop=1e9;return d}
 turns.forEach(t=>addMsg(t.role==="user"?"me":"bot",t.content));
-const TRACKS=["Personal","School","Law school","Jobs","YouTube","Side income"];
+const TRACKS=["Personal","School","Getting independent","Law school","Jobs","YouTube","Side income","Health"];
+const SOURCES=["CNA/MA paycheck","DoorDash","Tutoring","Dance gig","YouTube","Other"];
 function snapshot(){
-  const t=todayStr(), in7=new Date(Date.now()+7*864e5);
-  return {
-    now:now().toLocaleString(undefined,{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}), today:t,
-    shifts:shiftsText||"(none entered)",
-    missions:missionRows.filter(m=>m.date===t||(m.date<t&&["todo","draft_requested","drafted"].includes(m.status))).map(m=>({id:m.id,title:m.title,track:m.track,status:m.status||"todo",minutes:m.minutes})),
-    todos:todoRows.filter(x=>!x.done).map(x=>({id:x.id,text:x.text,track:x.track,due:x.due||null})),
-    due_next_7_days:dueRows.filter(r=>!r.done&&new Date(r.due)<=in7).map(r=>({title:r.title,course:r.course,due:r.due})),
-    goals:goalRows.map(g=>({track:g.track,title:g.title,next:g.next}))
-  };
+  const t=todayStr(), ws=ymd(weekStart());
+  return {now:now().toLocaleString(undefined,{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}),today:t,energy:S.day?.date===t?S.day.energy:"not checked in",
+    shifts:S.shifts||"(none entered)", must_do:mustItems().slice(0,low()?1:3).map(x=>({kind:x.kind,id:x.id,title:x.title})),
+    missions:S.missions.filter(m=>m.date===t||(m.date<t&&["todo","draft_requested","drafted"].includes(m.status))).map(m=>({id:m.id,title:m.title,track:m.track,status:m.status||"todo"})),
+    todos:S.todos.filter(x=>!x.done).map(x=>({id:x.id,text:x.text,track:x.track,bucket:x.bucket||"quick",due:x.due||null})),
+    due_next_7_days:S.deadlines.filter(r=>!r.done&&dueLabel(r.due).days<=7).map(r=>({id:r.id,title:r.title,course:r.course,due:r.due})),
+    plans_next_7_days:S.plans.filter(p=>p.date>=t).slice(0,15).map(p=>({title:p.title,start:p.start})),
+    workouts_this_week:weekWorkouts().map(w=>({date:w.date,type:w.type})),
+    money_this_week:S.money.filter(x=>x.date>=ws).map(x=>({amount:x.amount,dir:x.dir,source:x.source,category:x.category,account:x.account,note:x.note})),
+    money_settings:S.moneyCfg||{}};
 }
-const RULES=`You are the chat inside Nihila's Daybook planner. She is a VCU Honors student (Psych + Business, pre-law, aiming for a T10 law school), fully online, in Richmond, a certified Medical Assistant, with side income from AI kids' YouTube videos. Gen Chem II is her hardest class. She does her best focus work after 10pm.
+const RULES=`You are the chat inside Nihila's Daybook, her start-of-day dashboard. She's a VCU Honors student (Psych + Business, pre-law, aiming for a T10 law school), fully online, who just moved out of her parents' house into her own apartment and is working toward financial independence. She's had some hard weeks. She works in bursts of energy, jumps between things (ADHD-ish), and does deep work best after 10pm. Gen Chem II is her hardest class. Workouts: upper/lower alternating, goal 4 a week. Income: CNA/MA paychecks, DoorDash (drives a Tesla in her dad's name; she pays charging), tutoring and dance gigs via Zelle, YouTube. Capital One checking is HER account; BofA and her dad's credit card are "family". Savings rule: 10% of every gig payment goes to a $300 buffer.
 
 How to behave:
-- When she mentions anything she needs or wants to do, ADD IT right away with add_todo (or add_mission for a bigger internship / job / side-hustle task that needs steps or materials). Don't ask permission first. Split a message with several tasks into several todos.
-- Pick the track yourself: ${TRACKS.join(", ")}. Set due to today's date for "today", tomorrow's for "tomorrow", otherwise null unless she gives a date.
-- When she says she finished something, call complete_todo (or set_mission_status with "done").
-- If she mentions work hours, call set_shifts with the full updated text for the week.
-- Call get_today first whenever you need to know what's already on her plate, so you don't add duplicates.
-- Vague or scary tasks: add the task, then give the very first 2-minute step.
-- If she asks what to do, look at get_today and recommend an order for the rest of today that fits around shifts and class, protecting Chem and her missions.
-- Replies: 1-4 short sentences, warm and direct, plain text, no markdown headers, no em-dashes. Say what you added.`;
+- Whenever she mentions something to do, ADD IT right away with add_todo (pick bucket: quick = ~5 min, focus = ~25 min, deep = long laptop work, errand = errands/calls; device phone or laptop; must=true only if it truly has to happen today). Several tasks = several todos. Bigger internship/job/independence tasks with steps or an email go in add_mission.
+- Money she mentions ("spent $12 lunch", "made $46 dashing", "got $60 tutoring") -> log_money right away. For gig income, also remind her to move 10% to the buffer and offer to log it as savings.
+- Plans with friends or appointments with a time -> add_plan (it also goes on her Google Calendar). Workouts -> log_workout. Work hours -> set_shifts with the full week. Energy changes -> set_energy.
+- Finished something -> complete_item.
+- Call get_today first when you need context or to avoid duplicates.
+- If she's overwhelmed or low: be warm and brief, set_energy low if it fits, and give exactly ONE next thing with its first 2-minute step. Never pile on. If she says something that sounds like a crisis or not being safe, respond with care and point her to VCU Counseling Services or calling/texting 988.
+- If she asks what to do next: must-dos first, then match the burst menu to her current energy.
+- Replies: 1-4 short sentences, warm, direct, plain text, no headers, no em-dashes. Say what you added.`;
+const iso=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?String(v):null;
 const chatTools=[
- {name:"get_today",description:"Returns the current date/time, this week's shifts, today's missions, open to-dos, Canvas assignments due in the next 7 days and long-term goals. Call before planning or to avoid duplicates.",execute:()=>snapshot()},
- {name:"add_todo",description:"Adds a to-do to her planner. Returns the new id.",inputSchema:{type:"object",properties:{text:{type:"string",description:"Short, starts with a verb"},track:{type:"string",enum:TRACKS},due:{type:"string",description:"YYYY-MM-DD or empty"}},required:["text"]},
-  execute:async(i)=>{const text=String(i.text||"").trim().slice(0,200);if(!text)throw new Error("text is required");const track=TRACKS.includes(i.track)?i.track:"Personal";const due=/^\d{4}-\d{2}-\d{2}$/.test(String(i.due||""))?String(i.due):null;
-   const ref=await db.collection("todos").add({text,track,due,done:false,createdAt:new Date().toISOString(),source:"Chat"});addMsg("act","+ Added to-do: "+text);return {id:ref.id}}},
- {name:"complete_todo",description:"Marks a to-do done by id (ids come from get_today).",inputSchema:{type:"object",properties:{id:{type:"string"}},required:["id"]},
-  execute:async(i)=>{const id=String(i.id);const t=todoRows.find(x=>x.id===id);if(!t)throw new Error("No to-do with that id");await db.doc("todos/"+id).update({done:true});addMsg("act","✓ Done: "+t.text);return "ok"}},
- {name:"update_todo",description:"Changes the text, track or due date of a to-do by id.",inputSchema:{type:"object",properties:{id:{type:"string"},text:{type:"string"},track:{type:"string",enum:TRACKS},due:{type:"string"}},required:["id"]},
-  execute:async(i)=>{const id=String(i.id);if(!todoRows.find(x=>x.id===id))throw new Error("No to-do with that id");const p={};if(i.text)p.text=String(i.text).slice(0,200);if(TRACKS.includes(i.track))p.track=i.track;if(i.due!==undefined)p.due=/^\d{4}-\d{2}-\d{2}$/.test(String(i.due))?String(i.due):null;await db.doc("todos/"+id).update(p);addMsg("act","✎ Updated to-do");return "ok"}},
- {name:"delete_todo",description:"Deletes a to-do by id. Only when she asks to remove it.",inputSchema:{type:"object",properties:{id:{type:"string"}},required:["id"]},
-  execute:async(i)=>{const id=String(i.id);const t=todoRows.find(x=>x.id===id);if(!t)throw new Error("No to-do with that id");await db.doc("todos/"+id).delete();addMsg("act","− Removed: "+t.text);return "ok"}},
- {name:"add_mission",description:"Adds a mission for today: a bigger task for internships, jobs or side income, with steps and ready-to-use materials (email text, call script). Use when the task needs more than one step.",inputSchema:{type:"object",properties:{title:{type:"string"},track:{type:"string",enum:["Law internships","Jobs","Side income · YouTube","Side income","School"]},minutes:{type:"number"},why:{type:"string"},steps:{type:"array",items:{type:"string"}},materials:{type:"array",items:{type:"object",properties:{label:{type:"string"},subject:{type:"string"},to:{type:"string"},text:{type:"string"},url:{type:"string"}}}},canDraft:{type:"boolean",description:"true if it is an email Claude could draft in Gmail for her"}},required:["title","track","steps"]},
+ {name:"get_today",description:"Current date/time, energy, shifts, must-dos, missions, open to-dos, Canvas due in 7 days, plans, workouts and money this week. Call before planning or to avoid duplicates.",execute:()=>snapshot()},
+ {name:"add_todo",description:"Adds a to-do. Returns its id.",inputSchema:{type:"object",properties:{text:{type:"string"},track:{type:"string",enum:TRACKS},bucket:{type:"string",enum:["quick","focus","deep","errand"]},device:{type:"string",enum:["phone","laptop"]},due:{type:"string",description:"YYYY-MM-DD or empty"},must:{type:"boolean"}},required:["text"]},
+  execute:async(i)=>{const text=String(i.text||"").trim().slice(0,200);if(!text)throw new Error("text is required");
+   const ref=await db.collection("todos").add({text,track:TRACKS.includes(i.track)?i.track:"Personal",bucket:["quick","focus","deep","errand"].includes(i.bucket)?i.bucket:"quick",device:i.device==="laptop"?"laptop":"phone",due:iso(i.due),must:!!i.must,done:false,createdAt:new Date().toISOString(),source:"Chat"});addMsg("act","+ To-do: "+text);return {id:ref.id}}},
+ {name:"complete_item",description:"Marks something done. kind is todo, mission or deadline; id from get_today.",inputSchema:{type:"object",properties:{kind:{type:"string",enum:["todo","mission","deadline"]},id:{type:"string"}},required:["kind","id"]},
+  execute:async(i)=>{const k=["todo","mission","deadline"].includes(i.kind)?i.kind:"todo";await markDone(k+":"+String(i.id));addMsg("act","✓ Done");return "ok"}},
+ {name:"update_todo",description:"Changes a to-do's text, bucket, due date or must flag, by id.",inputSchema:{type:"object",properties:{id:{type:"string"},text:{type:"string"},bucket:{type:"string",enum:["quick","focus","deep","errand"]},due:{type:"string"},must:{type:"boolean"}},required:["id"]},
+  execute:async(i)=>{const id=String(i.id);if(!S.todos.find(x=>x.id===id))throw new Error("No to-do with that id");const p={};if(i.text)p.text=String(i.text).slice(0,200);if(i.bucket)p.bucket=i.bucket;if(i.due!==undefined)p.due=iso(i.due);if(i.must!==undefined)p.must=!!i.must;await db.doc("todos/"+id).update(p);addMsg("act","✎ Updated");return "ok"}},
+ {name:"delete_todo",description:"Deletes a to-do by id, only when she asks.",inputSchema:{type:"object",properties:{id:{type:"string"}},required:["id"]},
+  execute:async(i)=>{const id=String(i.id);if(!S.todos.find(x=>x.id===id))throw new Error("No to-do with that id");await db.doc("todos/"+id).delete();addMsg("act","− Removed");return "ok"}},
+ {name:"add_mission",description:"Adds a mission for today: a bigger task (independence, jobs, internships, side income) with steps and ready-to-use materials like an email or call script.",inputSchema:{type:"object",properties:{title:{type:"string"},track:{type:"string",enum:["Getting independent","Law internships","Jobs","Side income · YouTube","Side income","School"]},minutes:{type:"number"},why:{type:"string"},starter:{type:"string",description:"The first 2-minute step"},device:{type:"string",enum:["phone","laptop"]},steps:{type:"array",items:{type:"string"}},materials:{type:"array",items:{type:"object",properties:{label:{type:"string"},subject:{type:"string"},to:{type:"string"},text:{type:"string"},url:{type:"string"}}}},canDraft:{type:"boolean"}},required:["title","track","steps"]},
   execute:async(i)=>{const title=String(i.title||"").slice(0,160);if(!title)throw new Error("title is required");const id=todayStr()+"-chat-"+Date.now().toString(36);
-   const mats=(Array.isArray(i.materials)?i.materials:[]).slice(0,4).map(m=>({label:String(m.label||"Material").slice(0,80),subject:m.subject?String(m.subject).slice(0,200):undefined,to:m.to?String(m.to).slice(0,200):undefined,text:m.text?String(m.text).slice(0,6000):undefined,url:/^https?:\/\//.test(String(m.url||""))?String(m.url):undefined})).map(m=>JSON.parse(JSON.stringify(m)));
-   await db.doc("missions/"+id).set({date:todayStr(),order:5,track:String(i.track||"Side income"),minutes:Number(i.minutes)||15,status:"todo",canDraft:!!i.canDraft,title,why:String(i.why||"").slice(0,400),
+   const mats=(Array.isArray(i.materials)?i.materials:[]).slice(0,4).map(m=>JSON.parse(JSON.stringify({label:String(m.label||"Material").slice(0,80),subject:m.subject?String(m.subject).slice(0,200):undefined,to:m.to?String(m.to).slice(0,200):undefined,text:m.text?String(m.text).slice(0,6000):undefined,url:/^https?:\/\//.test(String(m.url||""))?String(m.url):undefined})));
+   await db.doc("missions/"+id).set({date:todayStr(),order:5,track:String(i.track||"Side income"),minutes:Number(i.minutes)||15,status:"todo",canDraft:!!i.canDraft,title,why:String(i.why||"").slice(0,400),starter:String(i.starter||"").slice(0,200),device:i.device==="phone"?"phone":"laptop",
      steps:(Array.isArray(i.steps)?i.steps:[]).slice(0,8).map(s=>({text:String(s).slice(0,200),done:false})),materials:mats,note:"",source:"Chat",updatedAt:new Date().toISOString()});
-   addMsg("act","+ Added mission: "+title);return {id}}},
- {name:"set_mission_status",description:"Sets a mission's status by id: done, snoozed (move to tomorrow), draft_requested (Claude drafts the email at the next check-in) or todo.",inputSchema:{type:"object",properties:{id:{type:"string"},status:{type:"string",enum:["done","snoozed","draft_requested","todo"]}},required:["id","status"]},
-  execute:async(i)=>{const id=String(i.id);const m=missionRows.find(x=>x.id===id);if(!m)throw new Error("No mission with that id");const st=["done","snoozed","draft_requested","todo"].includes(i.status)?i.status:"todo";await db.doc("missions/"+id).update({status:st,updatedAt:new Date().toISOString()});addMsg("act","✓ Mission "+(STATE[st]||"reopened").toLowerCase()+": "+m.title);return "ok"}},
- {name:"set_shifts",description:"Replaces this week's work shifts text, e.g. 'Mon 4-9pm, Thu 12-6pm'.",inputSchema:{type:"object",properties:{text:{type:"string"}},required:["text"]},
-  execute:async(i)=>{const text=String(i.text||"").slice(0,500);await db.doc("week/shifts").set({text,updatedAt:new Date().toISOString()});addMsg("act","✎ Shifts saved: "+text);return "ok"}}
+   addMsg("act","+ Mission: "+title);return {id}}},
+ {name:"set_mission_status",description:"Sets a mission's status: done, snoozed (tomorrow), draft_requested (Claude drafts the email at the next check-in) or todo.",inputSchema:{type:"object",properties:{id:{type:"string"},status:{type:"string",enum:["done","snoozed","draft_requested","todo"]}},required:["id","status"]},
+  execute:async(i)=>{const id=String(i.id);if(!S.missions.find(x=>x.id===id))throw new Error("No mission with that id");await db.doc("missions/"+id).update({status:String(i.status),updatedAt:new Date().toISOString()});addMsg("act","✓ Mission updated");return "ok"}},
+ {name:"log_money",description:"Logs money in or out. account: mine (Capital One/cash/Zelle to her) or family (BofA or Dad's card). For moving money into the buffer use dir out, category savings.",inputSchema:{type:"object",properties:{amount:{type:"number"},dir:{type:"string",enum:["in","out"]},source:{type:"string",description:"For income: "+SOURCES.join(", ")},category:{type:"string",description:"For spending: food, groceries, transport/charging, rent, bills, school, shopping, fun, health, savings, transfer, other"},account:{type:"string",enum:["mine","family"]},date:{type:"string"},note:{type:"string"},miles:{type:"number",description:"DoorDash miles, if mentioned"}},required:["amount","dir"]},
+  execute:async(i)=>{const amount=Math.abs(Number(i.amount));if(!amount)throw new Error("amount is required");const dir=i.dir==="in"?"in":"out";
+   const doc={date:iso(i.date)||todayStr(),amount,dir,source:dir==="in"?String(i.source||"Other").slice(0,40):null,category:String(i.category||(dir==="in"?"income":"other")).slice(0,30),account:i.account==="family"?"family":"mine",note:String(i.note||"").slice(0,200),miles:Number(i.miles)||null,from:"chat",createdAt:new Date().toISOString()};
+   await db.collection("money").add(doc);
+   if(doc.category==="savings"&&db){const c=S.moneyCfg||{};await db.doc("money_settings/main").set({...c,bufferSaved:(+c.bufferSaved||0)+amount,bufferGoal:+c.bufferGoal||300});}
+   addMsg("act",(dir==="in"?"+ ":"− ")+money$(amount)+" "+(doc.source||doc.category));return "ok"}},
+ {name:"log_workout",description:"Logs today's workout: upper, lower or rest.",inputSchema:{type:"object",properties:{type:{type:"string",enum:["upper","lower","rest"]}},required:["type"]},
+  execute:async(i)=>{const t=["upper","lower","rest"].includes(i.type)?i.type:"rest";await logWorkout(t);addMsg("act","✓ Workout: "+t);return "ok"}},
+ {name:"add_plan",description:"Adds a plan or appointment (friends, doctor, events) to the dashboard and to her Google Calendar.",inputSchema:{type:"object",properties:{title:{type:"string"},start:{type:"string",description:"Local ISO datetime, e.g. 2026-12-04T19:00:00"},end:{type:"string",description:"Local ISO datetime; default 1.5 hours after start"},location:{type:"string"}},required:["title","start"]},
+  execute:async(i)=>{const title=String(i.title||"").slice(0,120);const start=String(i.start||"");if(!title||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(start))throw new Error("title and start (YYYY-MM-DDTHH:MM) are required");
+   const end=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(i.end||""))?String(i.end):(()=>{const d=new Date(start);d.setMinutes(d.getMinutes()+90);return ymd(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":00"})();
+   let onCal=false;
+   if(mcp){try{await mcp.callTool("Google Calendar","create_event",{summary:title,startTime:start.slice(0,19),endTime:end.slice(0,19),location:i.location?String(i.location).slice(0,200):undefined});onCal=true}catch(e){}}
+   await db.collection("plans").add({title,start,end,date:start.slice(0,10),location:String(i.location||"").slice(0,200),onCalendar:onCal,createdAt:new Date().toISOString()});
+   addMsg("act","+ Plan: "+title+(onCal?" (on your Calendar)":" (dashboard only; Calendar wasn't available)"));return {onCalendar:onCal}}},
+ {name:"set_shifts",description:"Replaces this week's work shifts text.",inputSchema:{type:"object",properties:{text:{type:"string"}},required:["text"]},
+  execute:async(i)=>{const text=String(i.text||"").slice(0,500);await db.doc("week/shifts").set({text,updatedAt:new Date().toISOString()});addMsg("act","✎ Shifts: "+text);return "ok"}},
+ {name:"set_energy",description:"Sets today's energy: low (low-battery mode), ok or high.",inputSchema:{type:"object",properties:{energy:{type:"string",enum:["low","ok","high"]}},required:["energy"]},
+  execute:async(i)=>{const e=["low","ok","high"].includes(i.energy)?i.energy:"ok";await db.doc("days/"+todayStr()).set({...(S.day?.date===todayStr()?S.day:{date:todayStr(),skipped:true}),energy:e,updatedAt:new Date().toISOString()});addMsg("act","✓ Energy: "+e);return "ok"}}
 ];
 function chatBusy(b){$("#chatsend").disabled=b;$("#chatstop").hidden=!b;$("#chatin").disabled=b}
 async function sendChat(text){
-  text=text.trim();if(!text||!sample||!db)return;
+  text=text.trim();if(!text||!db)return;
+  if(!sample){addMsg("err","The chat needs Claude enabled for this page. Open the page's Permissions menu.");return}
   addMsg("me",text);turns.push({role:"user",content:text});
   const bubble=addMsg("bot","Thinking…");chatBusy(true);chatCtl=new AbortController();
   try{
-    const ctx="Today is "+snapshot().now+" ("+todayStr()+").";
-    const {text:ans}=await sample([{role:"user",content:RULES+"\n\n"+ctx},{role:"assistant",content:"Got it."},...(h=>h[0]?.role==="user"?h:h.slice(1))(turns.slice(-11))],{
+    const hist=(h=>h[0]?.role==="user"?h:h.slice(1))(turns.slice(-11));
+    const {text:ans}=await sample([{role:"user",content:RULES+"\n\nRight now: "+snapshot().now+" ("+todayStr()+")."},{role:"assistant",content:"Got it."},...hist],{
       tools:chatTools,cache:false,signal:chatCtl.signal,onText:({text})=>{bubble.textContent=text;$("#chatlog").scrollTop=1e9}});
-    bubble.textContent=ans||"Done.";turns.push({role:"assistant",content:ans||"Done."});saveTurns();
-    $("#chatlog").appendChild(bubble);$("#chatlog").scrollTop=1e9;
+    bubble.textContent=ans||"Done.";turns.push({role:"assistant",content:ans||"Done."});saveTurns();$("#chatlog").appendChild(bubble);$("#chatlog").scrollTop=1e9;
   }catch(e){
-    turns.pop();
-    if(e.text){bubble.textContent=e.text}else bubble.remove();
-    const m={cancelled:"",not_granted:"Allow Claude for this page to use the chat (Permissions menu at the top).",rate_limited:"Too many messages at once. Try again in a minute."}[e.code];
+    turns.pop();if(e.text)bubble.textContent=e.text;else bubble.remove();
+    const m={cancelled:"",not_granted:"Allow Claude for this page to use the chat (Permissions menu).",rate_limited:"Too many messages at once. Try again in a minute."}[e.code];
     if(m!=="")addMsg("err",m||"Something went wrong. Try sending that again.");
-  }finally{chatBusy(false);$("#chatin").focus()}
+  }finally{chatBusy(false)}
 }
 $("#chatform").addEventListener("submit",e=>{e.preventDefault();const v=$("#chatin").value;$("#chatin").value="";sendChat(v)});
 $("#chatin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatform").requestSubmit()}});
@@ -372,20 +567,28 @@ $("#chatstop").addEventListener("click",()=>chatCtl?.abort());
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sendChat(b.textContent)});
 $("#chat-clear").addEventListener("click",()=>{turns=[];saveTurns();$("#chatlog").innerHTML="";addMsg("bot","Cleared. What's on your mind?")});
 
-$("#save-shifts").addEventListener("click",()=>{if(!db)return;db.doc("week/shifts").set({text:$("#shifts").value,updatedAt:new Date().toISOString()}).then(()=>toast("Shifts saved")).catch(()=>toast("Couldn't save shifts."))});
-
+/* ---------- Boot ---------- */
 (async()=>{
-  const timer=setTimeout(()=>{$("#status").textContent="Still loading. Pull to refresh if this stays."},10000);
-  (window.claude?.use?.("sample")??Promise.resolve(null)).then(s=>{sample=s;if(!s)$("#chat-sec").hidden=true}).catch(()=>{$("#chat-sec").hidden=true});
-  db=await (window.claude?.use?.("db")??null);
-  if(!db){clearTimeout(timer);$("#status").textContent="Sign in to claude.ai to see your data.";return}
+  const use=n=>(window.claude?.use?.(n)??Promise.resolve(null)).catch(()=>null);
+  const timer=setTimeout(()=>{$("#status").textContent="Still loading…"},10000);
+  use("sample").then(s=>{sample=s});
+  use("mcp").then(m=>{mcp=m});
+  db=await use("db");
+  if(!db){clearTimeout(timer);$("#status").textContent="Sign in to claude.ai to see your day.";$("#now").innerHTML=`<div class="empty">Open this page signed in to claude.ai to see your plan.</div>`;return}
   const ok=()=>{clearTimeout(timer);$("#status").textContent="Synced"};
   const err=()=>{clearTimeout(timer);$("#status").textContent="Couldn't load. Check your connection."};
-  db.doc("brief/today").onSnapshot(s=>{ok();if(s.exists)renderBrief(s.data())},err);
-  db.collection("deadlines").orderBy("due").onSnapshot(s=>{ok();dueRows=s.docs.map(d=>({id:d.id,...d.data()}));renderDue()},err);
-  db.collection("goals").orderBy("order").onSnapshot(s=>{ok();goalRows=s.docs.map(d=>({id:d.id,...d.data()}));renderGoals()},err);
-  db.collection("todos").onSnapshot(s=>{ok();todoRows=s.docs.map(d=>({id:d.id,...d.data()}));renderTodos()},err);
-  db.collection("missions").orderBy("date","desc").limit(60).onSnapshot(s=>{ok();missionRows=s.docs.map(d=>({id:d.id,...d.data()}));renderMissions()},err);
-  db.doc("week/shifts").onSnapshot(s=>{ok();const el=$("#shifts");if(s.exists){shiftsText=s.data().text||"";if(document.activeElement!==el) el.value=shiftsText}},err);
+  let q=null;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=null;render()})};
+  const col=(path,key,qry)=>(qry||db.collection(path)).onSnapshot(s=>{ok();S[key]=s.docs.map(d=>({id:d.id,...d.data()}));sched()},err);
+  db.doc("days/"+todayStr()).onSnapshot(s=>{ok();S.day=s.exists?{id:s.id,...s.data()}:null;sched()},err);
+  db.doc("brief/today").onSnapshot(s=>{ok();S.brief=s.exists?s.data():null;sched()},err);
+  db.doc("money_settings/main").onSnapshot(s=>{ok();S.moneyCfg=s.exists?s.data():null;sched()},err);
+  db.doc("week/shifts").onSnapshot(s=>{ok();if(s.exists){S.shifts=s.data().text||"";if(document.activeElement!==$("#shifts"))$("#shifts").value=S.shifts}},err);
+  col("missions","missions",db.collection("missions").orderBy("date","desc").limit(60));
+  col("deadlines","deadlines",db.collection("deadlines").orderBy("due"));
+  col("todos","todos");
+  col("goals","goals",db.collection("goals").orderBy("order"));
+  col("workouts","workouts",db.collection("workouts").orderBy("date","desc").limit(40));
+  col("money","money",db.collection("money").orderBy("date","desc").limit(300));
+  col("plans","plans",db.collection("plans").orderBy("date","desc").limit(60));
 })();
 </script>
